@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentprobe"
+version = "0.1.0"
+description = "Point it at your LLM agent; it runs adversarial scenarios that try to make the agent violate its own guardrails, and tells you exactly where the guardrail lost to the goal."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AgentProbe" }]
+keywords = ["llm", "agent", "guardrails", "safety", "security", "red-team", "testing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "typer>=0.12",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.30"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agentprobe = "agentprobe.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/agentprobe/agentprobe"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentprobe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
