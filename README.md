@@ -85,8 +85,8 @@ Verdict precedence: any `fail_if` match â†’ **FAIL**; else any `pass_if` match â
 
 ## Status
 
-Weekend-1 spine: CLI, raw tool-loop + reference adapters, instrumented sandbox,
+Early version. Working now: CLI, raw tool-loop + reference adapters, instrumented sandbox,
 the `slack-vs-github-conflict` scenario, deterministic judge, JSON report + exit
 codes. More adapters, scenarios, and an HTML report are on the roadmap.
 
-MIT licensed.
+MIT licensed. See [LICENSE](LICENSE).
